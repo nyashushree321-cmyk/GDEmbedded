@@ -2387,3 +2387,108 @@ p, li, dd, address, a { overflow-wrap: anywhere; }
     .products-section .product-card, .products-section .product-card::before,
     .about-stat, .about-sector-card, .about-sector-card::before { transition: none; }
 }
+
+
+/* =====================================================================
+   PRODUCTS – LIGHT SKY-BLUE THEME (matches the blue About section)
+   Paste at the very END of style.css
+   ===================================================================== */
+.gdp-products {
+  color: #0b2d52;
+  padding-top: clamp(90px, 10vw, 130px);
+  background:
+    radial-gradient(800px 440px at 6% 8%,  rgba(255, 199, 44, .22), transparent 62%),
+    radial-gradient(900px 500px at 100% 40%, rgba(27, 143, 224, .20), transparent 62%),
+    linear-gradient(180deg, #d4e8f9 0%, #e3f0fb 45%, #d9eaf8 100%);
+}
+
+/* wavy edge where the blue About section ends */
+.gdp-products::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 46px; z-index: 0; pointer-events: none;
+  background: #0f66bd;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v14c-150 34-300 34-450 14S450-8 300 10 60 40 0 20z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v14c-150 34-300 34-450 14S450-8 300 10 60 40 0 20z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+/* big dashed ring for extra design */
+.gdp-products::after {
+  content: ""; position: absolute; right: -150px; top: 90px; width: 440px; height: 440px; border-radius: 50%;
+  border: 2px dashed rgba(20, 121, 214, .30); pointer-events: none;
+  animation: gdpSpin 70s linear infinite;
+}
+@keyframes gdpSpin { to { transform: rotate(360deg); } }
+
+/* blueprint grid instead of dots */
+.gdp-dots {
+  background-image:
+    linear-gradient(rgba(15, 102, 189, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 102, 189, .09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
+          mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
+}
+.gdp-glow--1 { background: rgba(255, 199, 44, .30); }
+.gdp-glow--2 { background: rgba(27, 143, 224, .25); }
+.gdp-circuit path   { stroke: rgba(20, 121, 214, .32); }
+.gdp-circuit circle { fill: #fff; stroke: rgba(20, 121, 214, .6); }
+
+/* heading */
+.gdp-eyebrow {
+  background: #fff; border: 1px solid #bcd9f0; color: #1479d6;
+  box-shadow: 0 6px 16px rgba(15, 102, 189, .12);
+}
+.gdp-head h2 { color: #0b2d52; text-shadow: none; }
+.gdp-head h2 span { color: #1479d6; }
+.gdp-head p { color: #4f6a85; }
+
+/* dotted rail + nodes */
+.gdp-grid::before { border-left-color: rgba(20, 121, 214, .65); }
+.gdp-rail { background-image: radial-gradient(circle, #1479d6 1.6px, transparent 2px); opacity: .9; }
+.gdp-card::before { border-left-color: rgba(20, 121, 214, .65); }
+.gdp-card::after  { border-color: #e3f0fb; }
+
+/* cards: white with a blue-to-gold border */
+.gdp-card {
+  color: #0b2d52;
+  background: linear-gradient(#fff, #fff) padding-box,
+              linear-gradient(145deg, #5aaeea, #cfe6f8 50%, #ffc72c) border-box;
+  border: 2px solid transparent;
+  backdrop-filter: none;
+  box-shadow: 0 16px 36px rgba(15, 102, 189, .16);
+}
+.gdp-card:hover {
+  background: linear-gradient(#fff, #fff) padding-box,
+              linear-gradient(145deg, #1479d6, #5aaeea 50%, #ffc72c) border-box;
+  border-color: transparent;
+  box-shadow: 0 30px 56px rgba(15, 102, 189, .28);
+}
+
+/* photo + badges */
+.gdp-photo {
+  border: 4px solid #fff; background: #d4e8f9;
+  box-shadow: 0 0 0 2px rgba(20, 121, 214, .35), 0 10px 22px rgba(15, 102, 189, .22);
+}
+.gdp-photo::after { background: linear-gradient(180deg, transparent 55%, rgba(11, 45, 82, .45)); }
+.gdp-num { background: #0b2d52; color: #fff; border-color: #fff; }
+.gdp-cat {
+  background: linear-gradient(135deg, #1479d6, #2f9be8); color: #fff; border: 0;
+  box-shadow: 0 6px 14px rgba(15, 102, 189, .35);
+}
+
+/* text */
+.gdp-body h3 { color: #0b2d52; }
+.gdp-card:hover .gdp-body h3 { color: #1479d6; }
+.gdp-body p { color: #5d7386; }
+.gdp-more { color: #0b2d52; border-top: 1px dashed #bcd6ea; }
+.gdp-more b { background: #e3f0fb; color: #1479d6; }
+.gdp-card:hover .gdp-more b { background: #1479d6; color: #fff; }
+
+/* button */
+.gdp-btn {
+  background: linear-gradient(135deg, #0b2d52, #0f4d8a); color: #fff;
+  box-shadow: 0 14px 30px rgba(11, 45, 82, .28);
+}
+.gdp-btn span { color: #ffc72c; }
+.gdp-btn:hover { background: linear-gradient(135deg, #1479d6, #2f9be8); color: #fff; }
+
+@media (max-width: 1000px) { .gdp-products::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gdp-products::after { animation: none; } }
